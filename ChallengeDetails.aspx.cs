@@ -1,11 +1,11 @@
 using System;
 using System.IO;
 using System.Web.UI;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
-    public partial class ChallengeDetails : CyberArenaWebForms5.Models.UserPage
+    public partial class ChallengeDetails : CyberArenaWebForms6.Models.UserPage
     {
         private Challenge _challenge;
 
@@ -54,12 +54,9 @@ namespace CyberArenaWebForms5
         {
             if (_challenge == null) return;
 
+            if (!Page.IsValid) return;
+
             string submitted = txtFlag.Text.Trim();
-            if (submitted.Length == 0)
-            {
-                ShowResult("Please enter a flag before submitting.", "error");
-                return;
-            }
 
             // Sample check only: results are not stored until the database is added.
             if (string.Equals(submitted, _challenge.Flag, StringComparison.Ordinal))

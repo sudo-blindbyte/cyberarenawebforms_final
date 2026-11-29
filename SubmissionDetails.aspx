@@ -2,7 +2,7 @@
     MasterPageFile="~/Admin.Master"
     AutoEventWireup="true"
     CodeBehind="SubmissionDetails.aspx.cs"
-    Inherits="CyberArenaWebForms5.SubmissionDetails" %>
+    Inherits="CyberArenaWebForms6.SubmissionDetails" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Submission Details | CyberArena Admin
@@ -52,6 +52,9 @@
                     <label>Admin notes</label>
                     <asp:TextBox ID="txtNotes" runat="server" CssClass="team-input" TextMode="MultiLine" Rows="3" MaxLength="500"
                         placeholder="Add an internal note about this submission..." />
+                    <asp:RegularExpressionValidator ID="revNotes" runat="server" ControlToValidate="txtNotes"
+                        ValidationGroup="Notes" ValidationExpression="^[\s\S]{0,500}$"
+                        ErrorMessage="Notes can be at most 500 characters." Display="Dynamic" CssClass="field-error" />
                 </div>
 
                 <div class="form-actions">
@@ -59,7 +62,7 @@
                         CausesValidation="false" OnClick="btnRevoke_Click"
                         OnClientClick="return confirm('Revoke the points for this submission?');" />
                     <span class="spacer"></span>
-                    <asp:Button ID="btnSaveNotes" runat="server" Text="Save note" CssClass="button-secondary" CausesValidation="false" OnClick="btnSaveNotes_Click" />
+                    <asp:Button ID="btnSaveNotes" runat="server" Text="Save note" CssClass="button-secondary" ValidationGroup="Notes" OnClick="btnSaveNotes_Click" />
                     <asp:Button ID="btnVerify" runat="server" Text="Mark verified" CssClass="button-primary" CausesValidation="false" OnClick="btnVerify_Click" />
                 </div>
             </div>

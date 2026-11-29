@@ -1,14 +1,10 @@
 using System;
-using System.Text.RegularExpressions;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class Profile : UserPage
     {
-        private static readonly Regex UsernameRule = new Regex("^[A-Za-z0-9_]{3,20}$");
-        private static readonly Regex EmailRule = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (IsPostBack) return;
@@ -25,25 +21,11 @@ namespace CyberArenaWebForms5
 
         protected void btnSaveProfile_Click(object sender, EventArgs e)
         {
+            if (!Page.IsValid) return;
+
             string fullName = txtFullName.Text.Trim();
             string username = txtUsername.Text.Trim();
             string email = txtEmail.Text.Trim();
-
-            if (fullName.Length == 0 || username.Length == 0 || email.Length == 0)
-            {
-                lblProfileMessage.Text = "Please complete your name, username and email.";
-                return;
-            }
-            if (!UsernameRule.IsMatch(username))
-            {
-                lblProfileMessage.Text = "Username must be 3–20 characters: letters, numbers or underscore.";
-                return;
-            }
-            if (!EmailRule.IsMatch(email))
-            {
-                lblProfileMessage.Text = "Please enter a valid email address.";
-                return;
-            }
 
             AppUser other = UserStore.FindByIdentifier(username);
             if (other != null && other.Id != CurrentUser.Id)

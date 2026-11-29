@@ -1,5 +1,5 @@
 <%@ Application Language="C#" %>
-<%@ Import Namespace="CyberArenaWebForms5.Models" %>
+<%@ Import Namespace="CyberArenaWebForms6.Models" %>
 
 <script RunAt="server">
 

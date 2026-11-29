@@ -3,7 +3,7 @@
     MasterPageFile="~/Site.Master"
     AutoEventWireup="true"
     CodeBehind="Leaderboard.aspx.cs"
-    Inherits="CyberArenaWebForms5.Leaderboard" %>
+    Inherits="CyberArenaWebForms6.Leaderboard" %>
 
 <asp:Content ID="LeaderboardTitle" ContentPlaceHolderID="TitleContent" runat="server">
     Leaderboard | CyberArena

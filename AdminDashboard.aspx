@@ -2,7 +2,7 @@
     MasterPageFile="~/Admin.Master"
     AutoEventWireup="true"
     CodeBehind="AdminDashboard.aspx.cs"
-    Inherits="CyberArenaWebForms5.AdminDashboard" %>
+    Inherits="CyberArenaWebForms6.AdminDashboard" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Admin Overview | CyberArena

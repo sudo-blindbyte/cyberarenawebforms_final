@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class AdminSubmissions : StaffPage
     {

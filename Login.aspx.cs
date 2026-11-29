@@ -1,7 +1,7 @@
 using System;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class Login : PublicPage
     {
@@ -22,11 +22,7 @@ namespace CyberArenaWebForms5
             string identifier = txtIdentifier.Text.Trim();
             string password = txtPassword.Text;
 
-            if (identifier.Length == 0 || password.Length == 0)
-            {
-                ShowMessage("Please enter your username or email and your password.", "error");
-                return;
-            }
+            if (!Page.IsValid) return;
 
             AppUser user;
             LoginResult result = UserStore.Authenticate(identifier, password, out user);

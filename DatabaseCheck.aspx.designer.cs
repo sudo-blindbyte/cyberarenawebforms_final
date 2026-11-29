@@ -1,5 +1,5 @@
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class DatabaseCheck
     {

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class AdminIncidents : StaffPage
     {

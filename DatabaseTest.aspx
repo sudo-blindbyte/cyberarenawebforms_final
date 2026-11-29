@@ -1,4 +1,4 @@
-<%@ Page Title="Database Connection Test" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DatabaseTest.aspx.cs" Inherits="CyberArenaWebForms5.DatabaseTest" %>
+<%@ Page Title="Database Connection Test" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DatabaseTest.aspx.cs" Inherits="CyberArenaWebForms6.DatabaseTest" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Database Connection Test | CyberArena

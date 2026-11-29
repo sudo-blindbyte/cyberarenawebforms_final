@@ -1,6 +1,6 @@
 <%@ Master Language="C#" AutoEventWireup="true"
     CodeBehind="Auth.Master.cs"
-    Inherits="CyberArenaWebForms5.AuthMaster" %>
+    Inherits="CyberArenaWebForms6.AuthMaster" %>
 
 <!DOCTYPE html>
 <html lang="en">

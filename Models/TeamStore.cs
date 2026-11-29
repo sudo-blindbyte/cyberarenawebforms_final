@@ -4,7 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 
-namespace CyberArenaWebForms5.Models
+namespace CyberArenaWebForms6.Models
 {
     /// <summary>
     /// Data access layer for team operations. Uses SQL Server database.

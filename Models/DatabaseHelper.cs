@@ -4,7 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Security.Cryptography;
 
-namespace CyberArenaWebForms5.Models
+namespace CyberArenaWebForms6.Models
 {
     /// <summary>
     /// DatabaseHelper class manages database connections and initialization.
@@ -193,7 +193,7 @@ namespace CyberArenaWebForms5.Models
                 @"CREATE INDEX IX_AppUser_Username ON dbo.AppUser(Username);",
                 @"CREATE INDEX IX_AppUser_Email ON dbo.AppUser(Email);",
                 @"CREATE INDEX IX_AppUser_Status ON dbo.AppUser(Status);",
-                @"CREATE INDEX IX_AppUser_Points ON dbo.AppUser(Points) DESC;",
+                @"CREATE INDEX IX_AppUser_Points ON dbo.AppUser(Points DESC);",
                 @"CREATE INDEX IX_AppUser_Rank ON dbo.AppUser(Rank);",
                 @"CREATE INDEX IX_AppUser_TeamId ON dbo.AppUser(TeamId);",
 

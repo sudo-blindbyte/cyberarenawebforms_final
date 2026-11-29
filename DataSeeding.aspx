@@ -1,4 +1,4 @@
-<%@ Page Title="Data Seeding Utility" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DataSeeding.aspx.cs" Inherits="CyberArenaWebForms5.DataSeeding" %>
+<%@ Page Title="Data Seeding Utility" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DataSeeding.aspx.cs" Inherits="CyberArenaWebForms6.DataSeeding" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Data Seeding Utility | CyberArena

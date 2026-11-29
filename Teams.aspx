@@ -3,7 +3,7 @@
     MasterPageFile="~/Site.Master"
     AutoEventWireup="true"
     CodeBehind="Teams.aspx.cs"
-    Inherits="CyberArenaWebForms5.Teams" %>
+    Inherits="CyberArenaWebForms6.Teams" %>
 
 <asp:Content ID="TeamsTitle" ContentPlaceHolderID="TitleContent" runat="server">
     Teams | CyberArena
@@ -78,6 +78,11 @@
                         CssClass="team-input"
                         MaxLength="40"
                         placeholder="Enter a unique team name" />
+                    <asp:RequiredFieldValidator ID="rfvTeamName" runat="server" ControlToValidate="txtTeamName" ValidationGroup="CreateTeam"
+                ErrorMessage="Please enter a team name." Display="Dynamic" CssClass="field-error" />
+                    <asp:RegularExpressionValidator ID="revTeamName" runat="server" ControlToValidate="txtTeamName" ValidationGroup="CreateTeam"
+                ValidationExpression="^\s*.{3,40}\s*$"
+                ErrorMessage="Team name must contain at least 3 characters." Display="Dynamic" CssClass="field-error" />
                 </div>
 
                 <div class="field-group">
@@ -86,6 +91,8 @@
                         CssClass="team-input"
                         MaxLength="200"
                         placeholder="What is your team about?" />
+                    <asp:RequiredFieldValidator ID="rfvTeamDescription" runat="server" ControlToValidate="txtTeamDescription" ValidationGroup="CreateTeam"
+                ErrorMessage="Please enter a team description." Display="Dynamic" CssClass="field-error" />
                 </div>
 
             </div>
@@ -97,6 +104,7 @@
                 <asp:Button ID="btnCreateTeam" runat="server"
                     Text="Create Team"
                     CssClass="button-primary"
+                    ValidationGroup="CreateTeam"
                     OnClick="btnCreateTeam_Click" />
 
                 <asp:Button ID="btnCancelCreate" runat="server"

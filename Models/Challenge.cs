@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace CyberArenaWebForms5.Models
+namespace CyberArenaWebForms6.Models
 {
     /// <summary>
-    /// Sample challenge data used by the UI. Replace the static list with
-    /// SQL Server queries when the database layer is added.
+    /// Challenge model. Every query below reads and writes the dbo.Challenge table
+    /// through ChallengeStore; the static sample list is only used to seed an empty table.
     /// </summary>
     public class Challenge
     {
@@ -64,7 +64,7 @@ namespace CyberArenaWebForms5.Models
 
         // ---------- sample repository ----------
 
-        private static readonly List<Challenge> _all = new List<Challenge>
+        private static readonly List<Challenge> _sample = new List<Challenge>
         {
             new Challenge { Id = 1, Title = "Hidden Message", Subtitle = "Inspect a suspicious file", Category = "Digital Forensics", Difficulty = "Easy", Status = "Solved", Solves = 1420, Points = 50, SuccessRate = 78.4,
                 Description = "Inspect a suspicious file to discover information hidden inside it. Metadata and file structure may reveal more than the visible content.",
@@ -104,28 +104,34 @@ namespace CyberArenaWebForms5.Models
                 Hint = "Small primes make discrete logs feasible.", Attachment = "vault.py", Flag = "CTF{small_primes_are_weak}" }
         };
 
-        private static readonly object Sync = new object();
+        /// <summary>Sample challenges used to seed an empty dbo.Challenge table.</summary>
+        internal static IList<Challenge> Samples { get { return _sample; } }
 
         /// <summary>Published challenges (what players see).</summary>
         public static List<Challenge> All()
         {
-            lock (Sync) { return _all.Where(c => c.IsPublished).ToList(); }
+            ChallengeStore.EnsureSeeded();
+            return ChallengeStore.All(true);
         }
 
         /// <summary>Every challenge including drafts (admin only).</summary>
         public static List<Challenge> AllAdmin()
         {
-            lock (Sync) { return _all.OrderBy(c => c.Id).ToList(); }
+            ChallengeStore.EnsureSeeded();
+            return ChallengeStore.All(false);
         }
 
         public static Challenge GetById(int id)
         {
-            lock (Sync) { return _all.FirstOrDefault(c => c.Id == id && c.IsPublished); }
+            ChallengeStore.EnsureSeeded();
+            Challenge c = ChallengeStore.FindById(id);
+            return c != null && c.IsPublished ? c : null;
         }
 
         public static Challenge GetByIdAny(int id)
         {
-            lock (Sync) { return _all.FirstOrDefault(c => c.Id == id); }
+            ChallengeStore.EnsureSeeded();
+            return ChallengeStore.FindById(id);
         }
 
         public static List<string> Categories()
@@ -135,50 +141,31 @@ namespace CyberArenaWebForms5.Models
 
         public static Challenge Add(Challenge challenge)
         {
-            lock (Sync)
-            {
-                challenge.Id = _all.Count == 0 ? 1 : _all.Max(c => c.Id) + 1;
-                challenge.Status = "Unsolved";
-                if (challenge.SuccessRate <= 0) challenge.SuccessRate = 0;
-                _all.Add(challenge);
-                return challenge;
-            }
+            Challenge created = ChallengeStore.Create(challenge.Title, challenge.Subtitle, challenge.Category,
+                challenge.Difficulty, challenge.Points, challenge.Description, challenge.Hint,
+                challenge.Attachment, challenge.Flag, challenge.IsPublished);
+
+            challenge.Id = created.Id;
+            challenge.Status = created.Status;
+            challenge.SuccessRate = created.SuccessRate;
+            return challenge;
         }
 
         public static bool Update(Challenge updated)
         {
-            lock (Sync)
-            {
-                var c = _all.FirstOrDefault(x => x.Id == updated.Id);
-                if (c == null) return false;
-                c.Title = updated.Title; c.Subtitle = updated.Subtitle; c.Category = updated.Category;
-                c.Difficulty = updated.Difficulty; c.Points = updated.Points; c.Description = updated.Description;
-                c.Hint = updated.Hint; c.Attachment = updated.Attachment; c.Flag = updated.Flag;
-                c.IsPublished = updated.IsPublished;
-                return true;
-            }
+            return ChallengeStore.Update(updated.Id, updated.Title, updated.Subtitle, updated.Category,
+                updated.Difficulty, updated.Points, updated.Description, updated.Hint,
+                updated.Attachment, updated.Flag, updated.IsPublished);
         }
 
         public static bool SetPublished(int id, bool published)
         {
-            lock (Sync)
-            {
-                var c = _all.FirstOrDefault(x => x.Id == id);
-                if (c == null) return false;
-                c.IsPublished = published;
-                return true;
-            }
+            return ChallengeStore.SetPublished(id, published);
         }
 
         public static bool Delete(int id)
         {
-            lock (Sync)
-            {
-                var c = _all.FirstOrDefault(x => x.Id == id);
-                if (c == null) return false;
-                _all.Remove(c);
-                return true;
-            }
+            return ChallengeStore.Delete(id);
         }
     }
 

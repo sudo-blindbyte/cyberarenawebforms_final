@@ -10,7 +10,7 @@
   - Server: `(LocalDb)\MSSQLLocalDB`
 
 ### Solution Build
-- [ ] Open CyberArenaWebForms5.sln
+- [ ] Open CyberArenaWebForms6.sln
 - [ ] Press **Ctrl+Shift+B** to build
 - [ ] Error List shows **0 errors** ✅
 

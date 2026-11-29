@@ -3,9 +3,9 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Text;
 using System.Web.UI;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class DatabaseCheck : Page
     {

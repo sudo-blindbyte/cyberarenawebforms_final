@@ -2,7 +2,7 @@
     MasterPageFile="~/Site.Master"
     AutoEventWireup="true"
     CodeBehind="ChallengeDetails.aspx.cs"
-    Inherits="CyberArenaWebForms5.ChallengeDetails" %>
+    Inherits="CyberArenaWebForms6.ChallengeDetails" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Challenge | CyberArena
@@ -63,6 +63,8 @@
                     <asp:Button ID="btnSubmit" runat="server" Text="Submit"
                         CssClass="button-primary" OnClick="btnSubmit_Click" />
                 </asp:Panel>
+                <asp:RequiredFieldValidator ID="rfvFlag" runat="server" ControlToValidate="txtFlag"
+                    ErrorMessage="Please enter a flag before submitting." Display="Dynamic" CssClass="field-error" />
             </div>
         </div>
 

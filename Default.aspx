@@ -1,6 +1,6 @@
 <%@ Page Language="C#" AutoEventWireup="true"
     CodeBehind="Default.aspx.cs"
-    Inherits="CyberArenaWebForms5._Default" %>
+    Inherits="CyberArenaWebForms6._Default" %>
 <!DOCTYPE html>
 <html lang="en">
 <head runat="server"><title>CyberArena</title></head>

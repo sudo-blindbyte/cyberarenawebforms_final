@@ -2,7 +2,7 @@
     MasterPageFile="~/Admin.Master"
     AutoEventWireup="true"
     CodeBehind="AdminSubmissions.aspx.cs"
-    Inherits="CyberArenaWebForms5.AdminSubmissions" %>
+    Inherits="CyberArenaWebForms6.AdminSubmissions" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Submissions | CyberArena Admin

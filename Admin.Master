@@ -1,6 +1,6 @@
 <%@ Master Language="C#" AutoEventWireup="true"
     CodeBehind="Admin.Master.cs"
-    Inherits="CyberArenaWebForms5.AdminMaster" %>
+    Inherits="CyberArenaWebForms6.AdminMaster" %>
 
 <!DOCTYPE html>
 <html lang="en">

@@ -1,7 +1,7 @@
 using System;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     /// <summary>Entry point: sends visitors to the login page or to their own home page.</summary>
     public partial class _Default : System.Web.UI.Page

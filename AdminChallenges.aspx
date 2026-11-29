@@ -2,7 +2,7 @@
     MasterPageFile="~/Admin.Master"
     AutoEventWireup="true"
     CodeBehind="AdminChallenges.aspx.cs"
-    Inherits="CyberArenaWebForms5.AdminChallenges" %>
+    Inherits="CyberArenaWebForms6.AdminChallenges" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Challenge Repository | CyberArena Admin

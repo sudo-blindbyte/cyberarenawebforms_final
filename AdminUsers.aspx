@@ -2,7 +2,7 @@
     MasterPageFile="~/Admin.Master"
     AutoEventWireup="true"
     CodeBehind="AdminUsers.aspx.cs"
-    Inherits="CyberArenaWebForms5.AdminUsers" %>
+    Inherits="CyberArenaWebForms6.AdminUsers" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     User Directory | CyberArena Admin
@@ -33,10 +33,30 @@
         <div class="panel-header"><h2>Add a user</h2></div>
         <div class="panel-body">
             <div class="team-form-grid">
-                <div class="field-group"><label>Full name</label><asp:TextBox ID="txtNewName" runat="server" CssClass="team-input" MaxLength="60" /></div>
-                <div class="field-group"><label>Username</label><asp:TextBox ID="txtNewUsername" runat="server" CssClass="team-input" MaxLength="20" /></div>
-                <div class="field-group"><label>Email</label><asp:TextBox ID="txtNewEmail" runat="server" CssClass="team-input" MaxLength="100" /></div>
-                <div class="field-group"><label>Temporary password</label><asp:TextBox ID="txtNewPassword" runat="server" CssClass="team-input" TextMode="Password" MaxLength="100" /></div>
+                <div class="field-group"><label>Full name</label><asp:TextBox ID="txtNewName" runat="server" CssClass="team-input" MaxLength="60" />
+                    <asp:RequiredFieldValidator ID="rfvNewName" runat="server" ControlToValidate="txtNewName" ValidationGroup="AddUser"
+                ErrorMessage="Please enter the full name." Display="Dynamic" CssClass="field-error" />
+                    <asp:RegularExpressionValidator ID="revNewName" runat="server" ControlToValidate="txtNewName" ValidationGroup="AddUser"
+                ValidationExpression="^\s*.{2,60}\s*$"
+                ErrorMessage="Full name must be 2–60 characters." Display="Dynamic" CssClass="field-error" /></div>
+                <div class="field-group"><label>Username</label><asp:TextBox ID="txtNewUsername" runat="server" CssClass="team-input" MaxLength="20" />
+                    <asp:RequiredFieldValidator ID="rfvNewUsername" runat="server" ControlToValidate="txtNewUsername" ValidationGroup="AddUser"
+                ErrorMessage="Please enter a username." Display="Dynamic" CssClass="field-error" />
+                    <asp:RegularExpressionValidator ID="revNewUsername" runat="server" ControlToValidate="txtNewUsername" ValidationGroup="AddUser"
+                ValidationExpression="^\s*[A-Za-z0-9_]{3,20}\s*$"
+                ErrorMessage="Username must be 3–20 characters: letters, numbers or underscore." Display="Dynamic" CssClass="field-error" /></div>
+                <div class="field-group"><label>Email</label><asp:TextBox ID="txtNewEmail" runat="server" CssClass="team-input" MaxLength="100" />
+                    <asp:RequiredFieldValidator ID="rfvNewEmail" runat="server" ControlToValidate="txtNewEmail" ValidationGroup="AddUser"
+                ErrorMessage="Please enter an email address." Display="Dynamic" CssClass="field-error" />
+                    <asp:RegularExpressionValidator ID="revNewEmail" runat="server" ControlToValidate="txtNewEmail" ValidationGroup="AddUser"
+                ValidationExpression="^\s*[^@\s]+@[^@\s]+\.[^@\s]+\s*$"
+                ErrorMessage="Please enter a valid email address." Display="Dynamic" CssClass="field-error" /></div>
+                <div class="field-group"><label>Temporary password</label><asp:TextBox ID="txtNewPassword" runat="server" CssClass="team-input" TextMode="Password" MaxLength="100" />
+                    <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server" ControlToValidate="txtNewPassword" ValidationGroup="AddUser"
+                ErrorMessage="Please enter a temporary password." Display="Dynamic" CssClass="field-error" />
+                    <asp:RegularExpressionValidator ID="revNewPassword" runat="server" ControlToValidate="txtNewPassword" ValidationGroup="AddUser"
+                ValidationExpression="^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,100}$"
+                ErrorMessage="Password needs 8+ characters with upper-case, lower-case and a number." Display="Dynamic" CssClass="field-error" /></div>
                 <div class="field-group"><label>Role</label>
                     <asp:DropDownList ID="ddlNewRole" runat="server" CssClass="select-input" Width="100%">
                         <asp:ListItem>Player</asp:ListItem>
@@ -46,7 +66,7 @@
                 </div>
             </div>
             <div class="team-form-actions">
-                <asp:Button ID="btnCreateUser" runat="server" Text="Create user" CssClass="button-primary" OnClick="btnCreateUser_Click" />
+                <asp:Button ID="btnCreateUser" runat="server" Text="Create user" CssClass="button-primary" ValidationGroup="AddUser" OnClick="btnCreateUser_Click" />
                 <asp:Button ID="btnCancelAdd" runat="server" Text="Cancel" CssClass="button-secondary" CausesValidation="false" OnClick="btnCancelAdd_Click" />
             </div>
         </div>

@@ -341,7 +341,7 @@ Site.Master           - Added jQuery and validation scripts
 
 ### Absolute Fastest Way to Run:
 ```
-1. Open CyberArenaWebForms5.sln
+1. Open CyberArenaWebForms6.sln
 2. Ctrl+Shift+B
 3. F5
 4. Wait 5 seconds

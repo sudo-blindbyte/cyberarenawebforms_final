@@ -1,19 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class AdminUsers : AdminPage
     {
         private const int PageSize = 6;
         private static readonly string[] Roles = { "Player", "Moderator", "Admin" };
-        private static readonly Regex UsernameRule = new Regex("^[A-Za-z0-9_]{3,20}$");
-        private static readonly Regex EmailRule = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
 
         private int CurrentPage
         {
@@ -59,20 +56,19 @@ namespace CyberArenaWebForms5
 
         protected void btnCreateUser_Click(object sender, EventArgs e)
         {
+            pnlAdd.Visible = true;
+
+            // Field rules live in the validator controls on AdminUsers.aspx (group "AddUser").
+            if (!Page.IsValid) { BindUsers(); return; }
+
             string name = txtNewName.Text.Trim();
             string username = txtNewUsername.Text.Trim();
             string email = txtNewEmail.Text.Trim();
             string password = txtNewPassword.Text;
             string role = ddlNewRole.SelectedValue;
 
-            pnlAdd.Visible = true;
-
             string error = null;
-            if (name.Length < 2 || username.Length == 0 || email.Length == 0 || password.Length == 0) error = "Please complete every field.";
-            else if (!UsernameRule.IsMatch(username)) error = "Username must be 3–20 characters: letters, numbers or underscore.";
-            else if (!EmailRule.IsMatch(email)) error = "Please enter a valid email address.";
-            else if (password.Length < 8 || !Regex.IsMatch(password, "[A-Z]") || !Regex.IsMatch(password, "[a-z]") || !Regex.IsMatch(password, "[0-9]")) error = "Password needs 8+ characters with upper-case, lower-case and a number.";
-            else if (Array.IndexOf(Roles, role) < 0) error = "Invalid role.";
+            if (Array.IndexOf(Roles, role) < 0) error = "Invalid role.";
             else if (UserStore.IsUsernameTaken(username)) error = "That username is already taken.";
             else if (UserStore.IsEmailTaken(email)) error = "That email is already registered.";
 

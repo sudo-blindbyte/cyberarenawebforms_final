@@ -3,7 +3,7 @@
     MasterPageFile="~/Site.Master"
     AutoEventWireup="true"
     CodeBehind="Profile.aspx.cs"
-    Inherits="CyberArenaWebForms5.Profile" %>
+    Inherits="CyberArenaWebForms6.Profile" %>
 
 <asp:Content ID="ProfileTitle" ContentPlaceHolderID="TitleContent" runat="server">
     My Profile | CyberArena
@@ -69,6 +69,8 @@
                             CssClass="team-input"
                             MaxLength="80"
                             placeholder="Enter your full name" />
+                        <asp:RequiredFieldValidator ID="rfvFullName" runat="server" ControlToValidate="txtFullName"
+                ErrorMessage="Please enter your full name." Display="Dynamic" CssClass="field-error" />
                     </div>
 
                     <div class="field-group">
@@ -77,6 +79,11 @@
                             CssClass="team-input"
                             MaxLength="30"
                             placeholder="Choose a username" />
+                        <asp:RequiredFieldValidator ID="rfvUsername" runat="server" ControlToValidate="txtUsername"
+                ErrorMessage="Please enter a username." Display="Dynamic" CssClass="field-error" />
+                        <asp:RegularExpressionValidator ID="revUsername" runat="server" ControlToValidate="txtUsername"
+                ValidationExpression="^\s*[A-Za-z0-9_]{3,20}\s*$"
+                ErrorMessage="Username must be 3–20 characters: letters, numbers or underscore." Display="Dynamic" CssClass="field-error" />
                     </div>
 
                     <div class="field-group">
@@ -86,6 +93,11 @@
                             TextMode="Email"
                             MaxLength="254"
                             placeholder="you@example.com" />
+                        <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
+                ErrorMessage="Please enter your email address." Display="Dynamic" CssClass="field-error" />
+                        <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
+                ValidationExpression="^\s*[^@\s]+@[^@\s]+\.[^@\s]+\s*$"
+                ErrorMessage="Please enter a valid email address." Display="Dynamic" CssClass="field-error" />
                     </div>
 
                     <div class="field-group">
@@ -104,6 +116,9 @@
                             Rows="4"
                             MaxLength="500"
                             placeholder="Tell the community about your interests..." />
+                        <asp:RegularExpressionValidator ID="revBio" runat="server" ControlToValidate="txtBio"
+                ValidationExpression="^[\s\S]{0,500}$"
+                ErrorMessage="About Me can be at most 500 characters." Display="Dynamic" CssClass="field-error" />
                     </div>
 
                 </div>

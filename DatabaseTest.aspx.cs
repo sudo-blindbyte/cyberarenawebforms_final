@@ -3,12 +3,32 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Web.UI;
-using CyberArenaWebForms5.Models;
+using System.Web.UI.WebControls;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class DatabaseTest : Page
     {
+        // Helper properties to access controls in content placeholders
+        private Label LblConnectionStatus => (Label)FindControl("lblConnectionStatus");
+        private Label LblConnectionDetails => (Label)FindControl("lblConnectionDetails");
+        private Label LblLastConnection => (Label)FindControl("lblLastConnection");
+        private Label LblDatabaseSize => (Label)FindControl("lblDatabaseSize");
+        private Label LblTableCount => (Label)FindControl("lblTableCount");
+        private Label LblAppUserRows => (Label)FindControl("lblAppUserRows");
+        private Label LblAppUserCheck => (Label)FindControl("lblAppUserCheck");
+        private Label LblTeamRows => (Label)FindControl("lblTeamRows");
+        private Label LblTeamCheck => (Label)FindControl("lblTeamCheck");
+        private Label LblChallengeRows => (Label)FindControl("lblChallengeRows");
+        private Label LblChallengeCheck => (Label)FindControl("lblChallengeCheck");
+        private Label LblSubmissionRows => (Label)FindControl("lblSubmissionRows");
+        private Label LblSubmissionCheck => (Label)FindControl("lblSubmissionCheck");
+        private Label LblTeamMemberRows => (Label)FindControl("lblTeamMemberRows");
+        private Label LblTeamMemberCheck => (Label)FindControl("lblTeamMemberCheck");
+        private Label LblAuditLogRows => (Label)FindControl("lblAuditLogRows");
+        private Label LblAuditLogCheck => (Label)FindControl("lblAuditLogCheck");
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -36,13 +56,13 @@ namespace CyberArenaWebForms5
                     conn.Open();
 
                     // Connection successful
-                    lblConnectionStatus.Text = "✅ Connection Successful";
-                    lblConnectionStatus.Style["color"] = "green";
-                    lblConnectionStatus.Style["font-weight"] = "bold";
+                    LblConnectionStatus.Text = "✅ Connection Successful";
+                    LblConnectionStatus.Style["color"] = "green";
+                    LblConnectionStatus.Style["font-weight"] = "bold";
 
-                    lblConnectionDetails.Text = $"Successfully connected to database at {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
+                    LblConnectionDetails.Text = $"Successfully connected to database at {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
 
-                    lblLastConnection.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    LblLastConnection.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 
                     // Get database info
                     GetDatabaseInfo(conn);
@@ -70,15 +90,15 @@ namespace CyberArenaWebForms5
 
         private void ShowConnectionError(string errorMessage)
         {
-            lblConnectionStatus.Text = "❌ Connection Failed";
-            lblConnectionStatus.Style["color"] = "red";
-            lblConnectionStatus.Style["font-weight"] = "bold";
+            LblConnectionStatus.Text = "❌ Connection Failed";
+            LblConnectionStatus.Style["color"] = "red";
+            LblConnectionStatus.Style["font-weight"] = "bold";
 
-            lblConnectionDetails.Text = errorMessage;
-            lblConnectionDetails.Style["color"] = "red";
+            LblConnectionDetails.Text = errorMessage;
+            LblConnectionDetails.Style["color"] = "red";
 
-            lblDatabaseSize.Text = "N/A - Connection Failed";
-            lblTableCount.Text = "N/A - Connection Failed";
+            LblDatabaseSize.Text = "N/A - Connection Failed";
+            LblTableCount.Text = "N/A - Connection Failed";
         }
 
         private void GetDatabaseInfo(SqlConnection conn)
@@ -96,11 +116,11 @@ namespace CyberArenaWebForms5
                     object result = cmd.ExecuteScalar();
                     if (result != null && result != DBNull.Value)
                     {
-                        lblDatabaseSize.Text = $"{result} MB";
+                        LblDatabaseSize.Text = $"{result} MB";
                     }
                     else
                     {
-                        lblDatabaseSize.Text = "< 1 MB";
+                        LblDatabaseSize.Text = "< 1 MB";
                     }
                 }
 
@@ -113,13 +133,13 @@ namespace CyberArenaWebForms5
                 using (SqlCommand cmd = new SqlCommand(tableCountQuery, conn))
                 {
                     object result = cmd.ExecuteScalar();
-                    lblTableCount.Text = result != null ? result.ToString() : "0";
+                    LblTableCount.Text = result != null ? result.ToString() : "0";
                 }
             }
             catch (Exception ex)
             {
-                lblDatabaseSize.Text = "Error retrieving info";
-                lblTableCount.Text = "Error retrieving info";
+                LblDatabaseSize.Text = "Error retrieving info";
+                LblTableCount.Text = "Error retrieving info";
             }
         }
 
@@ -127,12 +147,12 @@ namespace CyberArenaWebForms5
         {
             var tables = new[]
             {
-                new { Name = "AppUser", Label = lblAppUserRows, CheckLabel = lblAppUserCheck },
-                new { Name = "Team", Label = lblTeamRows, CheckLabel = lblTeamCheck },
-                new { Name = "Challenge", Label = lblChallengeRows, CheckLabel = lblChallengeCheck },
-                new { Name = "Submission", Label = lblSubmissionRows, CheckLabel = lblSubmissionCheck },
-                new { Name = "TeamMember", Label = lblTeamMemberRows, CheckLabel = lblTeamMemberCheck },
-                new { Name = "AuditLog", Label = lblAuditLogRows, CheckLabel = lblAuditLogCheck }
+                new { Name = "AppUser", Label = LblAppUserRows, CheckLabel = LblAppUserCheck },
+                new { Name = "Team", Label = LblTeamRows, CheckLabel = LblTeamCheck },
+                new { Name = "Challenge", Label = LblChallengeRows, CheckLabel = LblChallengeCheck },
+                new { Name = "Submission", Label = LblSubmissionRows, CheckLabel = LblSubmissionCheck },
+                new { Name = "TeamMember", Label = LblTeamMemberRows, CheckLabel = LblTeamMemberCheck },
+                new { Name = "AuditLog", Label = LblAuditLogRows, CheckLabel = LblAuditLogCheck }
             };
 
             foreach (var table in tables)

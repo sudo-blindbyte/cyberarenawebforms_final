@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 
-namespace CyberArenaWebForms5.Models
+namespace CyberArenaWebForms6.Models
 {
     /// <summary>Server-side SVG chart helpers (no JavaScript needed).</summary>
     public static class ChartBuilder

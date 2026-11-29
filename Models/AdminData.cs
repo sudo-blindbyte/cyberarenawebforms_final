@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Web;
 
-namespace CyberArenaWebForms5.Models
+namespace CyberArenaWebForms6.Models
 {
     // ======================= Audit log =======================
     public class AuditEntry

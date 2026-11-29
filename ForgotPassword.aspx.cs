@@ -1,7 +1,7 @@
 using System;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class ForgotPassword : PublicPage
     {
@@ -33,13 +33,9 @@ namespace CyberArenaWebForms5
 
         protected void btnResetRequest_Click(object sender, EventArgs e)
         {
-            string identifier = txtIdentifier.Text.Trim();
+            if (!Page.IsValid) return;
 
-            if (string.IsNullOrWhiteSpace(identifier))
-            {
-                ShowMessage("Please enter your email or username.", "error");
-                return;
-            }
+            string identifier = txtIdentifier.Text.Trim();
 
             // Find user by email or username
             AppUser user = UserStore.FindByEmailOrUsername(identifier);
@@ -76,27 +72,10 @@ namespace CyberArenaWebForms5
                 return;
             }
 
+            // Password rules live in the validator controls on ForgotPassword.aspx.
+            if (!Page.IsValid) return;
+
             string newPassword = txtNewPassword.Text;
-            string confirmPassword = txtConfirmPassword.Text;
-
-            // Validation
-            if (string.IsNullOrWhiteSpace(newPassword))
-            {
-                ShowMessage("Please enter a new password.", "error");
-                return;
-            }
-
-            if (newPassword.Length < 6)
-            {
-                ShowMessage("Password must be at least 6 characters long.", "error");
-                return;
-            }
-
-            if (newPassword != confirmPassword)
-            {
-                ShowMessage("Passwords do not match.", "error");
-                return;
-            }
 
             try
             {

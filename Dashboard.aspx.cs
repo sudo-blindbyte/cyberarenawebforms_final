@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
-    public partial class Dashboard : CyberArenaWebForms5.Models.UserPage
+    public partial class Dashboard : CyberArenaWebForms6.Models.UserPage
     {
         // ----- sample view models -----
         public class CategoryStat

@@ -245,7 +245,7 @@ All users have email addresses: `{username}@cyberarena.local`
 ## PROJECT STRUCTURE
 
 ```
-CyberArenaWebForms5/
+CyberArenaWebForms6/
 ├── Models/
 │   ├── AppUser.cs                (User management & authentication)
 │   ├── Challenge.cs              (Challenge data model)

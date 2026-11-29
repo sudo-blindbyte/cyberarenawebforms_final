@@ -1,7 +1,7 @@
 using System;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public class Global : System.Web.HttpApplication
     {

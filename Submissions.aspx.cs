@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
-    public partial class Submissions : CyberArenaWebForms5.Models.UserPage
+    public partial class Submissions : CyberArenaWebForms6.Models.UserPage
     {
         public class SubmissionInfo
         {

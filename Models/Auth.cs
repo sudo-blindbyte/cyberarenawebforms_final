@@ -3,7 +3,7 @@ using System.Web;
 using System.Web.SessionState;
 using System.Web.UI;
 
-namespace CyberArenaWebForms5.Models
+namespace CyberArenaWebForms6.Models
 {
     public static class AuthHelper
     {

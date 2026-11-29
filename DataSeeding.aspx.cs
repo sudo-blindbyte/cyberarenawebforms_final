@@ -1,8 +1,8 @@
 using System;
 using System.Web.UI;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class DataSeeding : Page
     {

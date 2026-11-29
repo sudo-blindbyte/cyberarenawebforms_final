@@ -586,3 +586,6 @@ a.button-primary, a.button-secondary { text-decoration: none; }
     .user-meta { display: none; }
 }
 .admin-grid .chart-wrap svg { max-height: 300px; }
+
+/* ASP.NET validator messages */
+.field-error { display: block; margin-top: 5px; font-size: 12px; font-weight: 500; color: var(--red); }

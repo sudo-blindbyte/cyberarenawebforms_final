@@ -1,4 +1,4 @@
-<%@ Page Title="Database Connection Check" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DatabaseCheck.aspx.cs" Inherits="CyberArenaWebForms5.DatabaseCheck" %>
+<%@ Page Title="Database Connection Check" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="DatabaseCheck.aspx.cs" Inherits="CyberArenaWebForms6.DatabaseCheck" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Database Check

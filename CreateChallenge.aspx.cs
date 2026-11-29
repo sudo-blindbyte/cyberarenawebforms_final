@@ -3,14 +3,12 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class CreateChallenge : AdminPage
     {
-        private static readonly string[] Difficulties = { "Easy", "Medium", "Hard" };
-        private static readonly string[] AllowedExtensions = { ".zip", ".txt", ".pdf", ".png", ".jpg", ".jpeg", ".pcap", ".bin", ".py", ".md" };
         private const int MaxUploadBytes = 4 * 1024 * 1024;
 
         private int EditId
@@ -63,8 +61,17 @@ namespace CyberArenaWebForms5
         protected void btnNext_Click(object sender, EventArgs e)
         {
             int step = mvSteps.ActiveViewIndex;
-            string error = ValidateStep(step);
-            if (error != null) { ShowMessage(error, "error"); RefreshSide(); return; }
+
+            // Field rules live in the validator controls on CreateChallenge.aspx
+            // (only the controls of the active step take part in validation).
+            if (!Page.IsValid) { RefreshSide(); return; }
+
+            if (step == 1)
+            {
+                string uploadError = SaveUpload();
+                if (uploadError != null) { ShowMessage(uploadError, "error"); RefreshSide(); return; }
+            }
+
             ShowStep(step + 1);
         }
 
@@ -80,8 +87,7 @@ namespace CyberArenaWebForms5
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            string error = ValidateStep(0) ?? ValidateStep(1);
-            if (error != null) { ShowMessage(error, "error"); RefreshSide(); return; }
+            if (!Page.IsValid) { RefreshSide(); return; }
 
             var challenge = new Challenge
             {
@@ -112,31 +118,9 @@ namespace CyberArenaWebForms5
             Response.Redirect("~/AdminChallenges.aspx?saved=1", true);
         }
 
-        // ---------- validation ----------
-        private string ValidateStep(int step)
-        {
-            if (step == 0)
-            {
-                string title = txtTitle.Text.Trim();
-                int points;
-                if (title.Length < 3) return "Please enter a title (at least 3 characters).";
-                if (!Challenge.Categories().Contains(ddlCategory.SelectedValue)) return "Please choose a valid category.";
-                if (Array.IndexOf(Difficulties, ddlDifficulty.SelectedValue) < 0) return "Please choose a valid difficulty.";
-                if (!int.TryParse(txtPoints.Text.Trim(), out points) || points < 10 || points > 1000) return "Points must be a whole number between 10 and 1000.";
-                return null;
-            }
-
-            if (step == 1)
-            {
-                if (txtDescription.Text.Trim().Length < 10) return "Please write a description (at least 10 characters).";
-                if (txtDescription.Text.Length > 2000) return "The description is longer than 2000 characters.";
-                if (txtFlag.Text.Trim().Length < 4) return "Please enter the flag players must find.";
-                return SaveUpload();
-            }
-            return null;
-        }
-
-        /// <summary>Validates and stores the optional attachment. Returns an error text or null.</summary>
+        // ---------- attachment ----------
+        /// <summary>Checks the size (no validator control can) and stores the optional attachment. Returns an error text or null.
+        /// The allowed file types are enforced by the RegularExpressionValidator on CreateChallenge.aspx.</summary>
         private string SaveUpload()
         {
             if (!fuAttachment.HasFile) return null;
@@ -145,7 +129,6 @@ namespace CyberArenaWebForms5
 
             string original = Path.GetFileName(fuAttachment.FileName);
             string extension = Path.GetExtension(original).ToLowerInvariant();
-            if (Array.IndexOf(AllowedExtensions, extension) < 0) return "That file type is not allowed.";
 
             string baseName = Regex.Replace(Path.GetFileNameWithoutExtension(original), "[^A-Za-z0-9_-]", "_");
             if (baseName.Length == 0) baseName = "file";

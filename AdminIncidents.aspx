@@ -2,7 +2,7 @@
     MasterPageFile="~/Admin.Master"
     AutoEventWireup="true"
     CodeBehind="AdminIncidents.aspx.cs"
-    Inherits="CyberArenaWebForms5.AdminIncidents" %>
+    Inherits="CyberArenaWebForms6.AdminIncidents" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Incident Reports | CyberArena Admin

@@ -2,7 +2,7 @@
     MasterPageFile="~/Auth.Master"
     AutoEventWireup="true"
     CodeBehind="Login.aspx.cs"
-    Inherits="CyberArenaWebForms5.Login" %>
+    Inherits="CyberArenaWebForms6.Login" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Sign in | CyberArena
@@ -21,6 +21,8 @@
             <label for="<%= txtIdentifier.ClientID %>">Username or email</label>
             <asp:TextBox ID="txtIdentifier" runat="server" CssClass="team-input"
                 MaxLength="100" placeholder="you@example.com" autocomplete="username" />
+            <asp:RequiredFieldValidator ID="rfvIdentifier" runat="server" ControlToValidate="txtIdentifier"
+                ErrorMessage="Please enter your username or email." Display="Dynamic" CssClass="field-error" />
         </div>
 
         <div class="field-group" style="margin-top:14px;">
@@ -31,6 +33,8 @@
                     style="flex: 1; margin-right: 10px;" />
                 <a href="ForgotPassword.aspx" style="font-size: 12px; white-space: nowrap;">Forgot?</a>
             </div>
+            <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword"
+                ErrorMessage="Please enter your password." Display="Dynamic" CssClass="field-error" />
         </div>
 
         <asp:Button ID="btnLogin" runat="server" Text="Sign in"

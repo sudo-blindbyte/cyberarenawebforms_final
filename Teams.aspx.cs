@@ -5,11 +5,11 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
-    public partial class Teams : CyberArenaWebForms5.Models.UserPage
+    public partial class Teams : CyberArenaWebForms6.Models.UserPage
     {
         private class TeamInfo
         {
@@ -112,27 +112,11 @@ namespace CyberArenaWebForms5
 
         protected void btnCreateTeam_Click(object sender, EventArgs e)
         {
+            // Field rules live in the validator controls on Teams.aspx.
+            if (!Page.IsValid) return;
+
             string name = txtTeamName.Text.Trim();
             string description = txtTeamDescription.Text.Trim();
-
-            // Validation
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                lblCreateMessage.Text = "Please enter a team name.";
-                return;
-            }
-
-            if (name.Length < 3)
-            {
-                lblCreateMessage.Text = "Team name must contain at least 3 characters.";
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(description))
-            {
-                lblCreateMessage.Text = "Please enter a team description.";
-                return;
-            }
 
             try
             {

@@ -2,7 +2,7 @@
     MasterPageFile="~/Site.Master"
     AutoEventWireup="true"
     CodeBehind="Dashboard.aspx.cs"
-    Inherits="CyberArenaWebForms5.Dashboard" %>
+    Inherits="CyberArenaWebForms6.Dashboard" %>
 
 <asp:Content ID="TitleBlock" ContentPlaceHolderID="TitleContent" runat="server">
     Dashboard | CyberArena

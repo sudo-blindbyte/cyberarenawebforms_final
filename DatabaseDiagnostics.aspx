@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DatabaseDiagnostics.aspx.cs" Inherits="CyberArenaWebForms5.DatabaseDiagnostics" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="DatabaseDiagnostics.aspx.cs" Inherits="CyberArenaWebForms6.DatabaseDiagnostics" %>
 
 <!DOCTYPE html>
 

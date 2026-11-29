@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using CyberArenaWebForms5.Models;
+using CyberArenaWebForms6.Models;
 
-namespace CyberArenaWebForms5
+namespace CyberArenaWebForms6
 {
     public partial class SubmissionDetails : StaffPage
     {
@@ -51,6 +51,8 @@ namespace CyberArenaWebForms5
 
         protected void btnSaveNotes_Click(object sender, EventArgs e)
         {
+            if (!Page.IsValid) return;
+
             SubmissionRecord rec = SubmissionStore.Find(SubmissionId);
             if (rec == null) return;
 
